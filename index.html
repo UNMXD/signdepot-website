@@ -374,6 +374,11 @@ footer{background:var(--navy-deep);color:#fff;padding:70px 0 34px}
 .case-block h3{font-size:20px;font-weight:900;text-transform:uppercase;letter-spacing:-.01em;line-height:1.1;margin:0 0 9px;color:var(--navy)}
 @media(prefers-color-scheme:dark){.case-block h3{color:#fff}}
 .case-block p{margin:0;color:var(--muted);line-height:1.65;font-size:15px}
+.case-block p + p{margin-top:10px}
+.case-block .theme-line{color:var(--ink);font-weight:800}
+.theme-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.theme-chip{display:inline-flex;align-items:center;border:1.5px solid var(--orange);color:var(--orange-dark);background:#fff;border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:800;letter-spacing:.02em;line-height:1.2;white-space:nowrap}
+@media(prefers-color-scheme:dark){.theme-chip{background:transparent;color:#ffb38a;border-color:#ff9a63}}
 .case-photos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
 .case-photos figure{margin:0;border-radius:18px;overflow:hidden}
 .case-photos img{width:100%;height:100%;aspect-ratio:4/3;object-fit:cover}
@@ -795,7 +800,7 @@ body.on-quote .fab-quote{display:none}
 
       <div class="case-story">
         <article class="case-block"><span class="num" aria-hidden="true">01</span><h3>The Challenge</h3><p>A school library has one job beyond books: make students want to walk in and stay awhile. Plain walls and dated spaces don&rsquo;t do that. Schools and districts working through ESC2 needed library spaces that felt inviting, imaginative, and worth spending time in — the kind of room that supports reading instead of just storing it.</p></article>
-        <article class="case-block"><span class="num" aria-hidden="true">02</span><h3>What We Did</h3><p>We designed and installed large-scale wall murals and library graphics built around storybook themes — the work you see in the video above. Design, print, and install were handled in-house by our Pharr team, using professional-grade films selected for school environments: durable, vibrant, and made to hold up in busy student spaces.</p></article>
+        <article class="case-block"><span class="num" aria-hidden="true">02</span><h3>What We Did</h3><p>We worked on over 75 schools through ESC2. Each school had its own theme. Its own custom murals. No two alike.</p><p class="theme-line">From outer space to pirates. From the jungle to under the sea.</p><div class="theme-chips" aria-label="Example school themes"><span class="theme-chip">Outer Space</span><span class="theme-chip">Pirates</span><span class="theme-chip">Jungle</span><span class="theme-chip">Under the Sea</span></div><p>Design, print, and install handled in-house in Pharr — durable, vibrant films built for busy school spaces.</p></article>
         <article class="case-block"><span class="num" aria-hidden="true">03</span><h3>The Result</h3><p>The library you see in the film — bright, immersive, and unmistakably made for kids. That&rsquo;s the point of a transformation like this: a space students recognize as theirs. It&rsquo;s also why this kind of work fits grant-funded programs so well. A transformed library photographs, tours, and reads clearly in a funding story.</p></article>
       </div>
 
@@ -811,8 +816,8 @@ body.on-quote .fab-quote{display:none}
 
       <div class="school-films">
         <p class="case-label">One Film Per School</p>
-        <h3>Every School Gets Its Own Film</h3>
-        <p>No two libraries transform the same way, so no two share a video. Every campus in the ESC2 program gets its own film, produced with Liquid Pixel, documenting its transformation from plain walls to finished space — a film the school and district can share with their community, their board, and their funders. The featured film above is the first; each school&rsquo;s video joins this page as its transformation is completed.</p>
+        <h3>On This Project, Each School Had Its Own Film</h3>
+        <p>No two libraries transformed the same way, so no two shared a video. On the ESC2 project, each school had its own film, produced with Liquid Pixel, documenting its transformation from plain walls to finished space — a film the school and district could share with their community, their board, and their funders. The featured film above is the first; each school&rsquo;s video joins this page as its link comes in.</p>
         <div class="school-film-grid" id="schoolFilmGrid"><!-- Per-school videos are added here as each school's Vimeo link is provided. No school names or counts are listed until a real video is in hand. --></div>
       </div>
 
