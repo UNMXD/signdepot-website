@@ -75,7 +75,7 @@ section[id],#explorer{scroll-margin-top:104px}
 
 /* ---------- Hero ---------- */
 .hero{position:relative;min-height:92svh;min-height:92dvh;display:flex;align-items:center;color:#fff;overflow:hidden;background:var(--navy)}
-.hero-bg{position:absolute;inset:0}
+.hero-bg{position:absolute;inset:-14% 0;transform:translate3d(0,0,0) scale(1.06);transform-origin:center center;will-change:auto}
 .hero-bg img,.hero-bg video{width:100%;height:100%;object-fit:cover;object-position:50% 42%;filter:saturate(1.12) brightness(1.06)}
 .hero-bg video{position:absolute;inset:0}
 .hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(27,102,224,.30) 0%,rgba(27,102,224,.06) 30%,rgba(20,80,200,.16) 58%,rgba(20,80,200,.52) 100%),linear-gradient(78deg,rgba(15,58,160,.58) 0%,rgba(15,58,160,.10) 58%,rgba(15,58,160,0) 78%)}
@@ -550,6 +550,7 @@ body.on-quote .fab-quote{display:none}
 }
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
+  .hero-bg{transform:none!important;will-change:auto!important}
   .trusted-track{animation:none}
   .trusted-viewport{overflow-x:auto;-webkit-mask-image:none;mask-image:none}
   .scroll-hint::after{animation:none}
@@ -1214,6 +1215,51 @@ if (heroVideo && window.matchMedia('(prefers-reduced-motion: reduce)').matches){
   heroVideo.pause();
   heroVideo.removeAttribute('loop');
 }
+
+/* Hero parallax: background drifts slower than scroll — transform only, rAF-throttled, passive.
+   Desktop rate 0.36, mobile 0.18 (subtler + cheaper). Headline/buttons are outside .hero-bg and scroll normally.
+   will-change is only set while the hero is in view; no work runs off-screen. Disabled for reduced motion. */
+(function(){
+  var hero = document.querySelector('.hero');
+  var heroBg = document.querySelector('.hero-bg');
+  if (!hero || !heroBg) return;
+  var mqReduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (mqReduce.matches) return;
+  var rate = window.innerWidth <= 760 ? 0.18 : 0.36;
+  var ticking = false;
+  var heroInView = true;
+  function update(){
+    ticking = false;
+    if (!heroInView) return;
+    var rect = hero.getBoundingClientRect();
+    if (rect.bottom <= 0 || rect.top >= window.innerHeight) return;
+    var y = Math.max(0, -rect.top) * rate;
+    heroBg.style.transform = 'translate3d(0,' + y.toFixed(1) + 'px,0) scale(1.06)';
+  }
+  function schedule(){
+    if (!ticking){ ticking = true; requestAnimationFrame(update); }
+  }
+  if ('IntersectionObserver' in window){
+    var heroIO = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        heroInView = en.isIntersecting;
+        if (heroInView){ heroBg.style.willChange = 'transform'; schedule(); }
+        else { heroBg.style.willChange = 'auto'; }
+      });
+    }, {threshold:0, rootMargin:'80px 0px 80px 0px'});
+    heroIO.observe(hero);
+  } else {
+    heroBg.style.willChange = 'transform';
+  }
+  window.addEventListener('scroll', schedule, {passive:true});
+  window.addEventListener('resize', function(){ rate = window.innerWidth <= 760 ? 0.18 : 0.36; schedule(); }, {passive:true});
+  if (mqReduce.addEventListener){
+    mqReduce.addEventListener('change', function(e){
+      if (e.matches){ heroBg.style.transform = ''; heroBg.style.willChange = 'auto'; window.removeEventListener('scroll', schedule); }
+    });
+  }
+  schedule();
+})();
 
 /* Reveal on scroll */
 var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
