@@ -695,6 +695,85 @@ body.on-quote .fab-quote{display:none}
   .mgmt-bg img{object-position:50% 30%}
   .mgmt-row{padding:20px 18px 22px;background:rgba(255,255,255,.18)}
 }
+/* ---------- Mobile: obvious hamburger + white menu panel ---------- */
+.menu-lines{display:flex;flex-direction:column;gap:5px;width:22px}
+.menu-lines span{display:block;height:3px;border-radius:999px;background:currentColor;transition:transform .25s ease,opacity .2s ease}
+.menu-btn[aria-expanded="true"] .menu-lines span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] .menu-lines span:nth-child(2){opacity:0}
+.menu-btn[aria-expanded="true"] .menu-lines span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+@media(max-width:1020px){
+  .head-cta{margin-left:auto}
+  .menu-btn{background:#fff;color:var(--navy);border:2px solid #fff;width:48px;height:48px;box-shadow:0 10px 24px rgba(15,58,160,.38)}
+  .menu-btn:active{transform:scale(.96)}
+  .mobile-menu{background:#fff;color:var(--navy);border:1px solid #d6e2ff;padding:12px;box-shadow:0 28px 60px rgba(15,58,160,.34);max-height:calc(100dvh - 112px);overflow-y:auto}
+  .mobile-menu>a{color:var(--navy);border-bottom:1px solid #e8efff}
+  .mobile-menu>a:hover,.mobile-menu>a:focus-visible{background:#eff4ff}
+  .mobile-menu>a.menu-quote{background:var(--orange);color:#fff;justify-content:center;border:0;margin-top:12px;padding:17px 16px}
+  .mobile-menu>a.menu-quote:hover,.mobile-menu>a.menu-quote:focus-visible{background:var(--orange-dark)}
+  .mobile-social{border-top-color:#d6e2ff}
+  .mobile-social .social-label{color:#4b63a0}
+  .mobile-menu .social-btn{background:var(--navy);border-color:var(--navy);color:#fff}
+  .mobile-menu .social-btn:hover{background:var(--orange);border-color:var(--orange)}
+}
+
+/* ---------- Mobile: break the blue up with white ----------
+   Phone only. Desktop keeps the full blue blocks. On phones the page
+   alternates white / photo / blue / white so each section scans on its
+   own: white logo strip, white case card, white Products, white Work,
+   blue Management as an inset card on white, white grant, navy footer
+   framed in white. */
+@media(max-width:760px){
+  :root{--bg:#ffffff;--bg-soft:#eff4ff;--bg-card:#ffffff;--ink:#173fa3;--muted:#4b63a0;--line:#d6e2ff}
+  body{background:#fff}
+  /* Undo dark-scheme leftovers so white stays white with navy text */
+  .eyebrow{color:var(--orange-dark)}
+  .eyebrow.on-dark,.mgmt .eyebrow{color:#ff9a63}
+  .detail-copy h3,.sub h4,.case-process h3,.proc-row h4,.partner-panel h2,.video-heading,.case-gallery h3{color:var(--navy)}
+  .port-item figcaption span,.gallery-label,.contact-item h3,.case-label,.case-gallery figcaption b{color:var(--orange-dark)}
+  .best{background:#fff1e6;color:#8a3400}
+  .mat,.theme-chip{background:#fff;color:var(--orange-dark);border-color:var(--orange)}
+  .partner-copy .partner-lead strong{color:var(--orange-dark)}
+  .fab-chat{background:#fff;color:var(--navy)}
+  .chat-panel{background:#fff}
+  .chat-opt:not(.chat-opt-quote){background:#fff;color:var(--navy)}
+  /* Breathing room between sections */
+  #featured-case-study,#services,#products,#work{padding-top:60px!important;padding-bottom:60px!important}
+  .logo-strip{background:#fff;padding:20px 0 18px}
+  /* Featured / listed case card: photo on top, white body below */
+  .case-card{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:0 18px 44px rgba(20,80,200,.16)}
+  .case-card-kick{color:var(--orange-dark)}
+  .case-card h3{color:var(--navy)}
+  .case-card-copy{color:var(--muted)}
+  .case-card-stats{border-top-color:var(--line)}
+  .case-card-stats strong{color:var(--navy)}
+  .case-card-stats>span>span{color:var(--muted)}
+  /* Products: the longest blue block becomes white, chips wrap in a grid */
+  #products{background:#fff;color:var(--ink)}
+  #products .eyebrow{color:var(--orange-dark)}
+  #products .lead{color:var(--muted)}
+  .prod-list{flex-direction:row;flex-wrap:wrap;overflow:visible;padding:0}
+  .prod-item{flex:1 1 42%;background:#eff4ff;border:1px solid var(--line);color:var(--navy);padding:14px 16px}
+  .prod-item .nm{white-space:normal}
+  .prod-item .num{color:var(--orange-dark)}
+  .prod-item.active{background:var(--orange);border-color:var(--orange);color:#fff}
+  .prod-item.active .num{color:#fff}
+  .detail{border:1px solid var(--line);box-shadow:0 18px 44px rgba(20,80,200,.14)}
+  .gallery-thumbs{flex-wrap:wrap;overflow:visible}
+  .gthumb{flex:1 1 64px}
+  /* Work on pure white, then Management as a blue card framed in white */
+  #work{background:#fff}
+  .section-mgmt-photo{margin:0 12px;border-radius:28px;padding-top:48px!important;padding-bottom:48px!important}
+  #management + section{background:#fff;padding-top:40px!important;padding-bottom:60px!important}
+  /* Footer framed in white instead of running edge to edge */
+  .closing{margin:0 12px 12px;border-radius:28px}
+  /* Case Studies / case study / quote pages breathe white too */
+  .cases-main,.case-main,.quote-main{background:#fff}
+  .case-main{padding-top:40px}
+  .case-opening{gap:28px}
+  .partner-panel{background:#fff}
+  .case-process{background:#fff;border:1px solid var(--line)}
+  .lp-ad{background:#fff}
+}
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
   .hero-bg{transform:none!important;will-change:auto!important}
@@ -723,8 +802,8 @@ body.on-quote .fab-quote{display:none}
       <a class="social-btn" href="https://www.facebook.com/signdepotusa.co" target="_blank" rel="noopener" aria-label="Sign Depot USA on Facebook (opens in a new tab)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5Z"/></svg></a>
     </span>
     <a class="btn btn-orange head-cta" href="#quote">Get a Quote</a>
-    <button type="button" class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    <button type="button" class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+      <span class="menu-lines" aria-hidden="true"><span></span><span></span><span></span></span>
     </button>
   </div>
   <nav class="mobile-menu" id="mobileMenu" hidden aria-label="Mobile navigation">
@@ -734,6 +813,7 @@ body.on-quote .fab-quote{display:none}
     <a href="#work">Work <span aria-hidden="true">&rarr;</span></a>
     <a href="#contact">Contact <span aria-hidden="true">&rarr;</span></a>
     <a href="tel:+19566877446">Call 956-687-7446 <span aria-hidden="true">&rarr;</span></a>
+    <a class="menu-quote" href="#quote">Get a Quote <span aria-hidden="true">&rarr;</span></a>
     <div class="mobile-social">
       <span class="social-label">Follow us</span>
       <a class="social-btn" href="https://www.instagram.com/signdepotusa.co/" target="_blank" rel="noopener" aria-label="Sign Depot USA on Instagram (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.15" fill="currentColor" stroke="none"/></svg></a>
@@ -1550,13 +1630,17 @@ var head = document.getElementById('siteHead');
 window.addEventListener('scroll', function(){ head.classList.toggle('scrolled', window.scrollY > window.innerHeight * 0.72); }, {passive:true});
 var menuBtn = document.getElementById('menuBtn');
 var mobileMenu = document.getElementById('mobileMenu');
-menuBtn.addEventListener('click', function(){
-  var open = mobileMenu.hidden;
+function setMenu(open){
   mobileMenu.hidden = !open;
   menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-});
+  menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+}
+menuBtn.addEventListener('click', function(){ setMenu(mobileMenu.hidden); });
 mobileMenu.querySelectorAll('a').forEach(function(a){
-  a.addEventListener('click', function(){ mobileMenu.hidden = true; menuBtn.setAttribute('aria-expanded','false'); });
+  a.addEventListener('click', function(){ setMenu(false); });
+});
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape' && !mobileMenu.hidden){ setMenu(false); menuBtn.focus(); }
 });
 
 /* Hero video: respect reduced motion — show poster still instead */
