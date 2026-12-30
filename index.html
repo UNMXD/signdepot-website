@@ -2053,7 +2053,7 @@ if (chatForm) chatForm.addEventListener('submit', function(e){
     try {
       fetch(API_BASE, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'text/plain' },
         body: JSON.stringify({ lead: m[1].trim() })
       }).catch(function(){});
     } catch(e){}
@@ -2098,7 +2098,7 @@ if (chatForm) chatForm.addEventListener('submit', function(e){
     var acc = '';
     fetch(API_BASE, {
       method:'POST',
-      headers:{ 'content-type':'application/json' },
+      headers:{ 'content-type':'text/plain' },
       body: JSON.stringify({ messages: history })
     }).then(function(r){
       if(!r.ok || !r.body){
