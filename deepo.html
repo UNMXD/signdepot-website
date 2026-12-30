@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deepo Test | Sign Depot USA</title>
+<style>
+  :root{ --navy:#0A1D93; --orange:#F26722; --ink:#1c2333; }
+  *{ box-sizing:border-box; }
+  body{ margin:0; font-family:'Segoe UI', Arial, sans-serif; color:var(--ink); background:#f4f6fb; }
+  header{ background:var(--navy); color:#fff; padding:14px 20px; display:flex; align-items:center; gap:12px; }
+  header .logo{ font-weight:800; letter-spacing:.5px; font-size:20px; }
+  header .logo span{ color:var(--orange); }
+  header .tag{ font-size:13px; opacity:.85; }
+  main{ max-width:820px; margin:0 auto; padding:28px 18px 120px; }
+  h1{ font-size:26px; margin:6px 0 8px; }
+  p.lead{ font-size:16px; line-height:1.55; color:#39415a; }
+  .note{ background:#fff3ea; border:1px solid #ffd9c2; border-radius:10px; padding:12px 14px; font-size:14px; line-height:1.5; }
+  .qs{ background:#fff; border:1px solid #dde3f2; border-radius:10px; padding:14px 16px; margin-top:16px; }
+  .qs h2{ font-size:16px; margin:0 0 8px; }
+  .qs li{ margin:5px 0; font-size:14.5px; }
+  /* Deepo widget */
+  #deepo-btn{ position:fixed; right:18px; bottom:18px; width:76px; height:76px; border-radius:50%; border:3px solid var(--orange); background:#fff; padding:0; cursor:pointer; box-shadow:0 8px 24px rgba(10,29,147,.35); overflow:hidden; z-index:9999; }
+  #deepo-btn img{ width:100%; height:100%; object-fit:cover; display:block; }
+  #deepo-btn::after{ content:'Chat'; position:absolute; left:50%; transform:translateX(-50%); bottom:-2px; background:var(--orange); color:#fff; font-size:10px; font-weight:700; padding:1px 8px; border-radius:8px; }
+  #deepo-panel{ position:fixed; right:18px; bottom:106px; width:min(392px, calc(100vw - 24px)); height:min(560px, calc(100vh - 130px)); background:#fff; border-radius:16px; box-shadow:0 18px 50px rgba(10,29,147,.35); display:none; flex-direction:column; overflow:hidden; z-index:9999; border:1px solid #dde3f2; }
+  #deepo-panel.open{ display:flex; }
+  .d-head{ background:var(--navy); color:#fff; display:flex; align-items:center; gap:10px; padding:10px 12px; }
+  .d-head img{ width:44px; height:44px; border-radius:50%; object-fit:cover; border:2px solid var(--orange); background:#fff; }
+  .d-head .t{ font-weight:700; font-size:15px; line-height:1.15; }
+  .d-head .s{ font-size:12px; opacity:.85; }
+  .d-head button{ margin-left:auto; background:transparent; border:0; color:#fff; font-size:20px; cursor:pointer; line-height:1; }
+  #d-msgs{ flex:1; overflow-y:auto; padding:12px; background:#f7f8fc; }
+  .m{ max-width:86%; padding:9px 12px; border-radius:14px; margin:7px 0; font-size:14.5px; line-height:1.45; white-space:pre-wrap; word-wrap:break-word; }
+  .m.bot{ background:#fff; border:1px solid #dde3f2; border-bottom-left-radius:4px; }
+  .m.me{ background:var(--navy); color:#fff; margin-left:auto; border-bottom-right-radius:4px; }
+  .m a{ color:var(--orange); font-weight:600; }
+  .m.me a{ color:#ffd9c2; }
+  .m.typing{ color:#7a8199; font-style:italic; }
+  #d-chips{ display:flex; flex-wrap:wrap; gap:6px; padding:8px 10px; background:#fff; border-top:1px solid #eef1f8; }
+  #d-chips button{ border:1px solid var(--navy); color:var(--navy); background:#fff; border-radius:999px; padding:5px 11px; font-size:12.5px; cursor:pointer; }
+  #d-chips button:hover{ background:var(--navy); color:#fff; }
+  .d-in{ display:flex; gap:8px; padding:10px; border-top:1px solid #dde3f2; background:#fff; }
+  .d-in input{ flex:1; border:1px solid #c9d2ea; border-radius:10px; padding:10px; font-size:14.5px; }
+  .d-in button{ background:var(--orange); color:#fff; border:0; border-radius:10px; padding:0 16px; font-weight:700; cursor:pointer; font-size:14.5px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">SIGN <span>DEPOT</span> USA</div>
+  <div class="tag">Pharr, Texas &middot; Since 1988</div>
+</header>
+<main>
+  <h1>Meet Deepo (test page)</h1>
+  <p class="lead">This is a test run of Deepo, the Sign Depot website assistant, on the temporary website. Deepo is the orange guy in the corner. Tap him and ask about signs: banners, channel letters, wraps, artwork, installation, prices, anything.</p>
+  <div class="note"><strong>Test notes:</strong> Deepo answers from the Product Knowledge Base the shop is reviewing. He never quotes a price, every price question goes to the sales team for a custom quote. Links he shares open in a new tab, so the chat stays right where you left it.</div>
+  <div class="qs">
+    <h2>Try asking</h2>
+    <ul>
+      <li>What kind of sign should I get for my store?</li>
+      <li>How much is a banner?</li>
+      <li>What counts as print ready artwork?</li>
+      <li>Can you mount a sign on brick?</li>
+      <li>Do you do political signs?</li>
+      <li>I need 200 yard signs, do you offer wholesale?</li>
+      <li>Tell me about a school project you did</li>
+      <li>Where do I upload my file?</li>
+    </ul>
+  </div>
+</main>
+
+<button id="deepo-btn" aria-label="Chat with Deepo"><img src="deepo.gif" alt="Deepo"></button>
+<div id="deepo-panel" role="dialog" aria-label="Deepo chat">
+  <div class="d-head">
+    <img src="deepo.gif" alt="Deepo">
+    <div><div class="t">Deepo</div><div class="s">Sign Depot USA assistant</div></div>
+    <button id="d-close" aria-label="Close chat">&times;</button>
+  </div>
+  <div id="d-msgs"></div>
+  <div id="d-chips"></div>
+  <div class="d-in">
+    <input id="d-text" type="text" placeholder="Ask about a sign..." autocomplete="off">
+    <button id="d-send">Send</button>
+  </div>
+</div>
+
+<script>
+var SITE = 'https://unmxd.github.io/signdepot-website/';
+var QUOTE = 'https://form.jotform.com/263494169789176';
+var SALES = 'sales@thesigndepot.com';
+
+var KB = [
+ {k:['hour','open','close','when are you'], a:"We're open Monday to Friday, 8:30 AM to 5:30 PM. The shop is in Pharr, Texas, and we've been making signs since 1988."},
+ {k:['where','located','address','pharr','directions'], a:"We're in Pharr, Texas. Easiest way to reach the team is the Get a Quote form or sales@thesigndepot.com, and they'll confirm anything you need."},
+ {k:['phone','call you','number','contact'], a:"You can reach the sales team through the Get a Quote form and they'll call you back, or email sales@thesigndepot.com. Want me to point you to the quote form?", link:'quote'},
+ {k:['banner'], a:"Banners are a flexible vinyl sheet printed with your message, finished with hemmed edges and grommets so you can tie or screw them up. The most common use is sales, grand openings, and events.\n\nCommon sizes start at 3x6, then 4x8, with 4x10 or larger to make a statement.\n\nMaterials: 13 oz is the standard for most banners, 15 oz is a step stronger for longer stays, 18 oz is heavy duty for large or long term outdoor use, and mesh vinyl lets wind pass through, which is right for fences and windy spots.", u:"A good add-on: if the banner will stay up a while, the stronger 15 or 18 oz vinyl outlasts the standard 13 oz.", link:'products'},
+ {k:['channel letter'], a:"Channel letters are individual three-dimensional letters, usually lit, mounted on a storefront. Front lit letters are the standard for most storefronts; halo lit letters glow from behind for a softer, upscale look.\n\nThey're the sign most shopping centers expect, and Sign Depot handles design, permits, and installation.", u:"A good add-on: a lighted cabinet or logo panel next to the letters gives the brand mark a lit home too.", link:'products'},
+ {k:['cabinet','light box','lightbox'], a:"A lighted cabinet is a box-shaped sign with a flat face and light inside. Single sided for walls, double sided for blade and pylon mounting. They're a workhorse for strip centers and roadside signs.", u:"A good add-on: an LED retrofit on an older cabinet cuts power use and ends most bulb service calls.", link:'products'},
+ {k:['monument'], a:"A monument sign is a low, ground-level sign at a street entrance, built on a base of masonry, stucco, or metal. It's the permanent, professional front door for offices, churches, schools, and subdivisions.", u:"A good add-on: landscape lighting or a masonry base upgrade makes the whole entrance look finished.", link:'products'},
+ {k:['flex face','flexface'], a:"A flex face sign is a cabinet sign with a stretched flexible vinyl face. It's how very large lit signs stay light and wind resistant, and a reface is often the cheapest way to make an old cabinet look new.", u:"A good add-on: if the cabinet is sound, a fresh face plus an LED retrofit is nearly a new sign for much less.", link:'products'},
+ {k:['flat panel','acm','aluminum panel','panel sign'], a:"Flat panel signs are rigid boards, usually ACM (aluminum composite) or solid aluminum, printed or lettered and mounted on walls, fences, or posts. ACM is the standard for most wall signs; solid aluminum is the pick for the longest outdoor life.", u:"A good add-on: standoff mounting gives a flat panel a finished, dimensional look for very little more.", link:'products'},
+ {k:['dimensional','3d letter','stand off','standoff'], a:"Dimensional letters stand off the wall and read with depth and shadow, lit or unlit. They're the go-to for lobbies, reception walls, and storefronts that want a clean, professional look without a box sign.", u:"A good add-on: painted or metal laminate finishes make flat-cut letters look like solid metal.", link:'products'},
+ {k:['yard sign','coroplast','lawn sign'], a:"Yard signs are coroplast (fluted plastic) signs on wire H-stakes or in frames, for yards and roadsides. The most common sizes are 24x18 and 18x24. 4mm is the standard; 10mm is the stiff, long lasting upgrade.\n\nFor a lot of signs, wholesale pricing is offered on certain large quantity orders, quoted by the sales team.", u:"A good add-on: double sided printing, so the sign reads coming and going.", link:'products'},
+ {k:['political','campaign','election','candidate'], a:"Yes, we make political signs: campaign yard signs and bigger road signs in quantity, mostly coroplast 24x18 with H-stakes, and larger 24x36 up to 4x8 for corners and high traffic spots.\n\nTexas law requires the political advertising paid for by disclaimer on campaign signs, and the design team confirms that wording with you. Wholesale pricing is offered on certain large quantity orders.", u:"A good add-on: order the bigger road signs with the yard signs, so the name is big where traffic is fast.", link:'products'},
+ {k:['wrap','vehicle','truck','fleet','van'], a:"Vehicle wraps turn your truck, van, or fleet into rolling billboards. A full wrap covers the vehicle in printed cast vinyl; a partial wrap covers the key panels; spot graphics are lettering and logos.\n\nCast vinyl is the standard for full wraps because it conforms to curves and lasts; perforated window film lets the design cover windows while the driver still sees out.", u:"A good add-on: most customers who price a partial wrap ask what a full wrap runs, since the full wrap is the one people remember. Premium cast vinyl and perforated window graphics are popular upgrades, and we can wrap a second vehicle while the design is set up.", link:'products'},
+ {k:['window','cut vinyl','frost','lettering on glass','decal'], a:"Window graphics are vinyl on glass: cut vinyl lettering for hours and logos, full color prints, perforated film that shows a picture outside while people inside see out, and frosted vinyl.\n\nFrosted vinyl is the standard pick for privacy on office, clinic, and conference room glass, and cut vinyl is the standard pick for door lettering, hours, and logos.", u:"A good add-on: frosted bands give privacy and a high end look to plain glass for very little.", link:'products'},
+ {k:['safety film','security film','3m','shatter','break in'], a:"Safety and security film is 3M film applied to glass that holds broken glass together. It makes windows much harder to break through and keeps shattered glass in the frame. Our own crew is trained in house to install it.\n\nOne important note: it is not bulletproof, and we never sell it as that.", u:"A good add-on: film on the entry and sidelight glass is where most break-ins start, so those panes matter most.", link:'products'},
+ {k:['trade show','pull up','retractable','feather flag','table throw','back wall','booth'], a:"Trade show displays are portable exhibits: pop up back walls, pull up displays (retractable banner stands), feather flags, printed table throws, counters, and lightboxes. They pack into cases, set up without tools, and get reused show after show.", u:"A good add-on: a printed table throw plus a pull up display turns a plain booth table into a full branded setup.", link:'products'},
+ {k:['real estate','realtor','for sale sign','rider'], a:"Real estate signs are listing panels with riders, on frames or posts. Site signs are the bigger panels, commonly 4x4 or 4x8, for developments and commercial sites, and V signs are two panels joined at an angle at a corner so they read from two directions.", u:"A good add-on: rider panels like Sold or New Price swap in seconds and keep the main sign working.", link:'products'},
+ {k:['frame','h frame','sandwich board','a-frame','a frame'], a:"Frames are the hardware that holds a sign panel: wire H frames for yard signs, metal slide in frames for real estate and site signs that get reused, and sandwich board A-frames for sidewalks where nothing can go into the ground.", u:"A good add-on: a metal slide in frame outlasts wire frames season after season if the signs get reused.", link:'products'},
+ {k:['design','logo','artwork help','vectorize','vectorise'], a:"Our design services cover logos, sign layouts, proofs, and print ready artwork. If your logo is a low quality image, the team can vectorize it, redrawing it as clean vector art so it prints sharp at any size, and you keep the file for future signs. Design work is quoted by the sales team.", u:"A good add-on: once a logo is vectorized, every future sign, banner, and wrap matches perfectly.", link:'services'},
+ {k:['install','mount','brick','stucco','hang my sign','put up'], a:"Yes, Sign Depot installs. We mount on most surfaces, including brick, stucco, concrete, metal buildings, and storefront glass, and the method depends on the surface.\n\nWhat the team needs first is photos: a clear photo of the wall or spot, one from further back showing the whole building, and rough measurements if you have them. Send them to sales@thesigndepot.com with the address and the sign you're considering, and sales will confirm how it mounts. If the site is unusual, the team may schedule a site visit.", link:'services'},
+ {k:['project management','consult','survey','partner','school','festival','manage our signs','multiple locations','district'], a:"For bigger jobs we don't just sell signs, we run the whole project: consultation, a site survey with measurements and photos, material recommendations, design and sketches, permits where they apply, production, and installation, with one point of contact. We become a partner, not just a vendor.\n\nTwo examples: for ESC2 schools we designed and installed library murals, and for Avocado Fest we came up with the vendor signs, the entrance truss, a mascot, and the sketches that pulled it together.", link:'cases'},
+ {k:['case stud','esc2','avocado','mural','example','portfolio','your work'], a:"Happy to show real work. For ESC2 schools, Sign Depot designed and installed library murals across campuses. For Avocado Fest, the team created the vendor signs, the entrance truss, and even a mascot. You can see case studies and photos on the website.", link:'cases'},
+ {k:['print ready','artwork','file type','vector','eps','dpi','jpeg','jpg','png','pdf file','ai file'], a:"Print ready means the file can go straight to production at full size with nothing to fix.\n\nFor logos and lettering: a vector file, AI, EPS, or a PDF made from vector art, with fonts converted to outlines. Vector art scales to any size and stays sharp.\n\nFor photos and images: 300 DPI at the size it will print, in CMYK. A high quality JPEG works too, as long as it is high resolution at full print size.\n\nA small website image or phone screenshot looks fine on screen but prints blurry on a big sign. If you don't have print ready art, the design team can lay out the sign for a design fee and can vectorize your logo.", link:'services'},
+ {k:['upload','send my file','send a file','attach'], a:"You can attach your file on the Get a Quote form, or email it to sales@thesigndepot.com. The file types we work from are vector AI, EPS, or vector PDF for logos and lettering, and high resolution JPEG or PNG at 300 DPI for photos.", link:'quote'},
+ {k:['wholesale','bulk','a lot of signs','large quantity','200 signs','100 signs','quantity discount'], a:"Yes, wholesale pricing is offered on certain orders, especially large quantity runs of yard signs and political signs. I can't quote it here, but if you give me the quantity, the size, and your contact info, the sales team will quote it.", link:'quote'},
+ {k:['permit','city approval','code','hoa'], a:"Many sign types need a city permit, and rules vary by city. Sign Depot helps with the permit process as part of a sign project, but approval is always up to the city and is never promised. HOAs and shopping centers often have their own sign rules too, so it's worth checking both."},
+ {k:['how long','turnaround','when will','ready by','rush','deadline','fast'], a:"Timing depends on the product, the quantity, and the schedule, so it's confirmed on the quote rather than promised here. If you have a hard date, an event or an opening, tell the sales team up front and they'll plan around it.", link:'quote'},
+ {k:['price','cost','how much','quote','estimate','charge'], a:"Every Sign Depot sign is custom, so I don't quote prices here, and there are no published price lists. What the price depends on is the size, materials, quantity, and installation. The sales team builds every quote by hand. Want me to send you to the quick quote form?", link:'quote'},
+ {k:['outdoor sign','sign for my','need a sign','storefront sign','business sign','what sign','recommend'], a:"Happy to help you narrow it down. Two quick questions:\n\nIs the sign going outdoors or indoors?\nAnd do you want it on a building wall, or standing on its own by the street?\n\nLit signs get seen at night, unlit signs cost less. If you tell me the spot and the business, I'll point you at the two or three best fits. Most storefronts end up choosing between channel letters, a lighted cabinet, or a flat panel, and entrances often use a monument sign."}
+];
+
+var FALLBACK = "I don't have that one in my notes yet, and I'd rather check than guess. The sales team can answer it on the quote form, or ask me about a product: banners, channel letters, wraps, yard signs, window graphics, safety film, and more.";
+
+var LINKS = {
+ quote: {t:'Open the Get a Quote form', u:QUOTE},
+ products: {t:'See products and photos on the website', u:SITE + '#products'},
+ cases: {t:'See the case studies', u:SITE + '#case-studies'},
+ services: {t:'See services on the website', u:SITE + '#services'}
+};
+
+var msgs = document.getElementById('d-msgs');
+var chips = document.getElementById('d-chips');
+var input = document.getElementById('d-text');
+var greeted = false;
+
+function addMsg(text, who, linkKey){
+  var d = document.createElement('div');
+  d.className = 'm ' + who;
+  d.textContent = text;
+  if(linkKey && LINKS[linkKey]){
+    d.appendChild(document.createElement('br'));
+    var a = document.createElement('a');
+    a.href = LINKS[linkKey].u; a.target = '_blank'; a.rel = 'noopener';
+    a.textContent = LINKS[linkKey].t + ' (opens in a new tab)';
+    d.appendChild(a);
+  }
+  msgs.appendChild(d);
+  msgs.scrollTop = msgs.scrollHeight;
+  return d;
+}
+function setChips(list){
+  chips.innerHTML = '';
+  list.forEach(function(label){
+    var b = document.createElement('button');
+    b.textContent = label;
+    b.onclick = function(){ send(label); };
+    chips.appendChild(b);
+  });
+}
+function score(q, keys){
+  var s = 0;
+  keys.forEach(function(k){ if(q.indexOf(k) !== -1) s += k.length; });
+  return s;
+}
+function answer(qRaw){
+  var q = ' ' + qRaw.toLowerCase() + ' ';
+  if(/\b(hi|hello|hey|buenas)\b/.test(q) && q.length < 24){
+    return {a:"Hi, I'm Deepo, the Sign Depot assistant. Ask me about any sign we make, or tap one of the suggestions below.", chips:['What sign should I get?','How much is a banner?','Print ready artwork?','Do you install?']};
+  }
+  if(q.indexOf('thank') !== -1) return {a:"You're welcome. Anything else about signs I can help with?"};
+  var best = null, bestScore = 0;
+  KB.forEach(function(item){
+    var s = score(q, item.k);
+    if(s > bestScore){ bestScore = s; best = item; }
+  });
+  if(!best) return {a:FALLBACK, chips:['What sign should I get?','Banners','Vehicle wraps','Get a quote']};
+  var out = best.a;
+  if(best.u) out += '\n\n' + best.u;
+  return {a: out, link: best.link, chips:['Get a quote','Another product','Print ready artwork?','Do you install?']};
+}
+function send(text){
+  var t = (text || input.value || '').trim();
+  if(!t) return;
+  addMsg(t, 'me');
+  input.value = '';
+  var ty = addMsg('Deepo is typing...', 'bot typing');
+  setTimeout(function(){
+    ty.remove();
+    var r = answer(t);
+    if(r.chips && r.chips.indexOf('Get a quote') !== -1 && t.toLowerCase().indexOf('quote') !== -1){
+      addMsg(r.a, 'bot', 'quote');
+    } else {
+      addMsg(r.a, 'bot', r.link);
+    }
+    if(r.chips) setChips(r.chips);
+  }, 650);
+}
+document.getElementById('d-send').onclick = function(){ send(); };
+input.addEventListener('keydown', function(e){ if(e.key === 'Enter') send(); });
+document.getElementById('deepo-btn').onclick = function(){
+  var p = document.getElementById('deepo-panel');
+  p.classList.toggle('open');
+  if(p.classList.contains('open') && !greeted){
+    greeted = true;
+    addMsg("Hi, I'm Deepo, the Sign Depot USA assistant. I can answer questions about our signs, help you pick the right one, and point you to a quote. What are you working on?", 'bot');
+    setChips(['What sign should I get?','How much is a banner?','Print ready artwork?','Do you do political signs?']);
+    input.focus();
+  }
+};
+document.getElementById('d-close').onclick = function(){
+  document.getElementById('deepo-panel').classList.remove('open');
+};
+</script>
+</body>
+</html>
