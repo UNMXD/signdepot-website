@@ -1945,13 +1945,14 @@ if (chatForm) chatForm.addEventListener('submit', function(e){
   addChatMsg(chatReply(chatKeyFor(v)), false);
 });
 </script>
-<!-- Deepo AI Chat (test build) -->
+<!-- Deepo AI Chat (test build v2) -->
 <style>
-  #deepoai-launch{ position:fixed; right:18px; bottom:204px; z-index:99990; display:flex; align-items:center; gap:9px; background:#0A1D93; color:#fff; border:2px solid #F26722; border-radius:999px; padding:6px 16px 6px 6px; cursor:pointer; box-shadow:0 10px 26px rgba(10,29,147,.4); font-family:inherit; }
+  #chatPanel, #chatOpenBtn{ display:none !important; }
+  #deepoai-launch{ position:fixed; right:18px; bottom:150px; z-index:99990; display:flex; align-items:center; gap:9px; background:#0A1D93; color:#fff; border:2px solid #F26722; border-radius:999px; padding:6px 16px 6px 6px; cursor:pointer; box-shadow:0 10px 26px rgba(10,29,147,.4); font-family:inherit; }
   #deepoai-launch img{ width:46px; height:46px; border-radius:50%; object-fit:cover; background:#fff; display:block; }
   #deepoai-launch .dl-t{ font-weight:800; font-size:16px; letter-spacing:.2px; line-height:1; }
   #deepoai-launch .dl-s{ font-size:11px; opacity:.85; line-height:1.2; }
-  #deepoai-panel{ position:fixed; right:18px; bottom:272px; z-index:99991; width:min(392px, calc(100vw - 24px)); height:min(540px, calc(100vh - 292px)); background:#fff; border-radius:16px; box-shadow:0 18px 50px rgba(10,29,147,.35); display:none; flex-direction:column; overflow:hidden; border:1px solid #dde3f2; font-family:inherit; }
+  #deepoai-panel{ position:fixed; right:18px; bottom:218px; z-index:99991; width:min(400px, calc(100vw - 24px)); height:min(560px, calc(100vh - 238px)); background:#fff; border-radius:18px; box-shadow:0 18px 50px rgba(10,29,147,.35); display:none; flex-direction:column; overflow:hidden; border:1px solid #e3e7f3; font-family:inherit; }
   #deepoai-panel.open{ display:flex; }
   @media (max-width:640px){ #deepoai-panel{ left:12px; right:12px; width:auto; } }
   .da-head{ background:#0A1D93; color:#fff; display:flex; align-items:center; gap:10px; padding:10px 12px; }
@@ -1964,16 +1965,26 @@ if (chatForm) chatForm.addEventListener('submit', function(e){
   #da-keybar .row{ display:flex; gap:6px; }
   #da-keybar input{ flex:1; border:1px solid #e0b491; border-radius:8px; padding:8px; font-size:13px; min-width:0; }
   #da-keybar button{ background:#F26722; color:#fff; border:0; border-radius:8px; padding:0 12px; font-weight:700; cursor:pointer; font-size:13px; }
-  #da-msgs{ flex:1; overflow-y:auto; padding:12px; background:#f7f8fc; }
-  .da-m{ max-width:86%; padding:9px 12px; border-radius:14px; margin:7px 0; font-size:14.5px; line-height:1.45; white-space:pre-wrap; word-wrap:break-word; color:#1c2333; }
-  .da-m.bot{ background:#fff; border:1px solid #dde3f2; border-bottom-left-radius:4px; }
-  .da-m.me{ background:#0A1D93; color:#fff; margin-left:auto; border-bottom-right-radius:4px; }
+  #da-msgs{ flex:1; overflow-y:auto; padding:14px 12px; background:#fbfcfe; }
+  .da-row{ display:flex; gap:8px; margin:10px 0; align-items:flex-end; }
+  .da-row .av{ width:34px; height:34px; border-radius:50%; object-fit:cover; border:1.5px solid #F26722; background:#fff; flex:0 0 auto; }
+  .da-m{ max-width:82%; padding:10px 13px; border-radius:16px; font-size:14.5px; line-height:1.5; white-space:pre-wrap; word-wrap:break-word; color:#1c2333; }
+  .da-m.bot{ background:#fff; border:1px solid #e3e7f3; border-bottom-left-radius:5px; box-shadow:0 1px 3px rgba(10,29,147,.06); }
+  .da-row.me{ justify-content:flex-end; }
+  .da-m.me{ background:#0A1D93; color:#fff; border-bottom-right-radius:5px; }
   .da-m a{ color:#F26722; font-weight:600; }
   .da-m.me a{ color:#ffd9c2; }
-  .da-m.typing{ color:#7a8199; font-style:italic; }
-  .da-in{ display:flex; gap:8px; padding:10px; border-top:1px solid #dde3f2; background:#fff; }
-  .da-in input{ flex:1; border:1px solid #c9d2ea; border-radius:10px; padding:10px; font-size:14.5px; min-width:0; }
-  .da-in button{ background:#F26722; color:#fff; border:0; border-radius:10px; padding:0 16px; font-weight:700; cursor:pointer; font-size:14.5px; }
+  .da-typing{ display:flex; gap:8px; margin:10px 0; align-items:flex-end; }
+  .da-typing .av{ width:34px; height:34px; border-radius:50%; object-fit:cover; border:1.5px solid #F26722; background:#fff; }
+  .da-typing .big{ width:74px; height:74px; border-radius:16px; object-fit:cover; border:1.5px solid #e3e7f3; background:#fff; }
+  .da-typing .lbl{ font-size:12.5px; color:#7a8199; font-style:italic; padding-bottom:4px; }
+  #da-quote{ display:none; padding:10px 12px 2px; background:#fbfcfe; }
+  #da-quote a{ display:block; text-align:center; background:#F26722; color:#fff; font-weight:800; font-size:15px; text-decoration:none; padding:12px; border-radius:12px; box-shadow:0 6px 16px rgba(242,103,34,.35); }
+  #da-quote .qsub{ text-align:center; font-size:12px; color:#7a8199; margin-top:6px; }
+  .da-in{ display:flex; gap:8px; padding:10px 12px 12px; background:#fbfcfe; }
+  .da-in input{ flex:1; border:1px solid #d5dcee; border-radius:999px; padding:11px 16px; font-size:14.5px; min-width:0; outline:none; }
+  .da-in input:focus{ border-color:#0A1D93; }
+  .da-in button{ background:#F26722; color:#fff; border:0; border-radius:999px; padding:0 18px; font-weight:700; cursor:pointer; font-size:14.5px; }
 </style>
 <button id="deepoai-launch" aria-label="Open AI Chat with Deepo">
   <img src="deepo.gif" alt="Deepo">
@@ -1990,8 +2001,9 @@ if (chatForm) chatForm.addEventListener('submit', function(e){
     <div class="row"><input id="da-key" type="password" placeholder="sk-ant-..." autocomplete="off"><button id="da-keygo">Start</button></div>
   </div>
   <div id="da-msgs"></div>
+  <div id="da-quote"><a href="https://form.jotform.com/263494169789176" target="_blank" rel="noopener">Get a Quote</a><div class="qsub">Takes about a minute. The sales team builds every quote by hand.</div></div>
   <div class="da-in">
-    <input id="da-text" type="text" placeholder="Ask about a sign..." autocomplete="off">
+    <input id="da-text" type="text" placeholder="Message Deepo..." autocomplete="off">
     <button id="da-send">Send</button>
   </div>
 </div>
@@ -2016,6 +2028,9 @@ READING THE CUSTOMER
 
 THE SOFT SUGGESTION
 - Once in each conversation, at a natural moment after you understand their project, suggest ONE relevant upgrade or add-on from the knowledge base for that product. Suggest it, never sell it: one line, framed like "one thing people often add is..." or "if it will be up a while, the stronger option is worth a look." Then drop it. If they say no or ignore it, never bring it up again.
+
+THE QUOTE BUTTON
+- The chat starts as pure conversation, no buttons. When a visitor shows real interest in moving forward (they describe a specific project, ask what something costs, ask how ordering works, or ask for a quote), end that reply with the exact marker [[QUOTE]] on its own line. The website quietly turns that marker into a Get a Quote button under the chat. Never mention the marker, and never use it in your first reply or for casual questions. Use it at most twice in a conversation.
 
 HARD RULES
 - Never quote a price, a price range, or a per sign number, and never estimate. Every sign is custom. Price questions get a short explanation of what the price depends on and an offer to connect them to the sales team for a quote.
@@ -3363,12 +3378,15 @@ What do you have to start with: a logo file, a rough idea, or nothing yet? The s
 <script>
 (function(){
   var BRAIN = document.getElementById('deepo-brain').textContent.trim();
+  var INTRO = "Hi there, I'm Deepo, Sign Depot's AI helper. I can answer questions about our signs and help you figure out the right one for your project. What are you working on?";
   var msgsEl = document.getElementById('da-msgs');
   var input = document.getElementById('da-text');
   var keybar = document.getElementById('da-keybar');
   var keyInput = document.getElementById('da-key');
+  var quoteBar = document.getElementById('da-quote');
   var history = [];
   var greeted = false;
+  var quoteShown = false;
   function getKey(){ try { return sessionStorage.getItem('deepoKey') || ''; } catch(e){ return window.__deepoKey || ''; } }
   function setKey(k){ try { sessionStorage.setItem('deepoKey', k); } catch(e){} window.__deepoKey = k; }
   function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
@@ -3377,17 +3395,59 @@ What do you have to start with: a logo file, a rough idea, or nothing yet? The s
       .replace(/(https:\/\/[^\s)]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>')
       .replace(/(sales@thesigndepot\.com)/g, '<a href="mailto:$1">$1</a>');
   }
-  function addMsg(text, who){
-    var d = document.createElement('div');
-    d.className = 'da-m ' + who;
-    if(who === 'bot'){ d.innerHTML = linkify(text); } else { d.textContent = text; }
-    msgsEl.appendChild(d);
-    msgsEl.scrollTop = msgsEl.scrollHeight;
+  function scrollDown(){ msgsEl.scrollTop = msgsEl.scrollHeight; }
+  function addUser(text){
+    var row = document.createElement('div'); row.className = 'da-row me';
+    var d = document.createElement('div'); d.className = 'da-m me'; d.textContent = text;
+    row.appendChild(d); msgsEl.appendChild(row); scrollDown();
+  }
+  function addBotShell(){
+    var row = document.createElement('div'); row.className = 'da-row';
+    var img = document.createElement('img'); img.className = 'av'; img.src = 'deepo.gif'; img.alt = 'Deepo';
+    var d = document.createElement('div'); d.className = 'da-m bot';
+    row.appendChild(img); row.appendChild(d); msgsEl.appendChild(row); scrollDown();
     return d;
   }
-  function refreshKeybar(){
-    if(getKey()){ keybar.style.display = 'none'; }
-    else { keybar.style.display = 'block'; }
+  function showTyping(){
+    var row = document.createElement('div'); row.className = 'da-typing';
+    var big = document.createElement('img'); big.className = 'big'; big.src = 'deepo.gif'; big.alt = 'Deepo is typing';
+    var lbl = document.createElement('div'); lbl.className = 'lbl'; lbl.textContent = 'Deepo is typing...';
+    row.appendChild(big); row.appendChild(lbl); msgsEl.appendChild(row); scrollDown();
+    return row;
+  }
+  function revealQuote(){
+    if(quoteShown) return;
+    quoteShown = true;
+    quoteBar.style.display = 'block';
+    scrollDown();
+  }
+  function cleanReply(text){
+    if(text.indexOf('[[QUOTE]]') !== -1){ revealQuote(); }
+    return text.replace(/\[\[QUOTE\]\]/g, '').trim();
+  }
+  function typeOut(el, text, done){
+    var words = text.split(/(?=\s)/);
+    var i = 0, acc = '';
+    var step = function(){
+      var n = 0;
+      while(i < words.length && n < 3){ acc += words[i]; i++; n++; }
+      el.innerHTML = linkify(acc);
+      scrollDown();
+      if(i < words.length){ setTimeout(step, 24); }
+      else if(done){ done(); }
+    };
+    step();
+  }
+  function refreshKeybar(){ keybar.style.display = getKey() ? 'none' : 'block'; }
+  function greet(){
+    var ty = showTyping();
+    setTimeout(function(){
+      ty.remove();
+      var d = addBotShell();
+      var intro = getKey() ? INTRO : "Hi there, I'm Deepo, Sign Depot's AI helper. I'm in test mode right now, so I need the shop's API key to wake up. It's in the orange bar up top, paste it there and tap Start, then we can chat.";
+      typeOut(d, intro);
+      history.push({role:'assistant', content:INTRO});
+    }, 900);
   }
   document.getElementById('da-keygo').onclick = function(){
     var k = keyInput.value.trim();
@@ -3395,23 +3455,33 @@ What do you have to start with: a logo file, a rough idea, or nothing yet? The s
     setKey(k);
     keyInput.value = '';
     refreshKeybar();
-    addMsg("Thanks, I'm awake now. Ask me about any sign, or tell me what you're working on and I'll help you pick the right one.", 'bot');
-    history.push({role:'assistant', content:"Hi, I'm Deepo, the Sign Depot USA assistant. Ask me about any sign, or tell me what you're working on and I'll help you pick the right one."});
+    var ty = showTyping();
+    setTimeout(function(){
+      ty.remove();
+      var d = addBotShell();
+      typeOut(d, "That's me awake. Ask me about any sign, or tell me what you're working on and I'll help you pick the right one.");
+    }, 700);
     input.focus();
   };
   function send(){
     var t = input.value.trim();
     if(!t) return;
+    addUser(t);
+    input.value = '';
     if(!getKey()){
-      addMsg(t, 'me');
-      input.value = '';
-      addMsg("I need the test key first, it's in the orange bar up top. Paste it and tap Start, then ask me again.", 'bot');
+      var ty0 = showTyping();
+      setTimeout(function(){
+        ty0.remove();
+        var d = addBotShell();
+        typeOut(d, "I need the test key first, it's in the orange bar up top. Paste it and tap Start, then ask me again.");
+      }, 600);
       return;
     }
-    addMsg(t, 'me');
-    input.value = '';
     history.push({role:'user', content:t});
-    var ty = addMsg('Deepo is typing...', 'bot typing');
+    var ty = showTyping();
+    var started = false;
+    var bubble = null;
+    var acc = '';
     fetch('https://api.anthropic.com/v1/messages', {
       method:'POST',
       headers:{
@@ -3422,36 +3492,69 @@ What do you have to start with: a logo file, a rough idea, or nothing yet? The s
       },
       body: JSON.stringify({
         model:'claude-sonnet-4-6',
-        max_tokens:350,
+        max_tokens:400,
+        stream:true,
         system: BRAIN,
         messages: history
       })
     }).then(function(r){
-      return r.json().then(function(j){ return {ok:r.ok, j:j}; });
-    }).then(function(res){
-      ty.remove();
-      if(!res.ok){
-        var msg = (res.j && res.j.error && res.j.error.message) || 'Something went wrong.';
-        if(res.j && res.j.error && res.j.error.type === 'authentication_error'){
-          addMsg("That key didn't work. Check it and paste it again in the orange bar up top.", 'bot');
-          try { sessionStorage.removeItem('deepoKey'); } catch(e){}
-          window.__deepoKey = '';
-          refreshKeybar();
-        } else {
-          addMsg("Sorry, I hit a snag: " + msg, 'bot');
-        }
+      if(!r.ok || !r.body){
+        return r.json().then(function(j){ throw {apiError:j}; });
+      }
+      var reader = r.body.getReader();
+      var decoder = new TextDecoder();
+      var buf = '';
+      function pump(){
+        return reader.read().then(function(res){
+          if(res.done) return;
+          buf += decoder.decode(res.value, {stream:true});
+          var parts = buf.split('\n');
+          buf = parts.pop();
+          parts.forEach(function(line){
+            if(line.indexOf('data: ') !== 0) return;
+            try {
+              var ev = JSON.parse(line.slice(6));
+              if(ev.type === 'content_block_delta' && ev.delta && ev.delta.type === 'text_delta'){
+                acc += ev.delta.text;
+                if(!started){
+                  started = true;
+                  ty.remove();
+                  bubble = addBotShell();
+                }
+                bubble.innerHTML = linkify(cleanReply(acc));
+                scrollDown();
+              }
+            } catch(e){}
+          });
+          return pump();
+        });
+      }
+      return pump();
+    }).then(function(){
+      if(!started){
+        ty.remove();
+        bubble = addBotShell();
+        bubble.innerHTML = linkify("Sorry, I didn't catch that. Can you say it another way?");
         history.pop();
         return;
       }
-      var text = '';
-      (res.j.content || []).forEach(function(b){ if(b.type === 'text') text += b.text; });
-      if(!text) text = "Sorry, I didn't catch that. Can you say it another way?";
-      history.push({role:'assistant', content:text});
-      addMsg(text, 'bot');
-    }).catch(function(){
+      var finalText = cleanReply(acc);
+      bubble.innerHTML = linkify(finalText);
+      history.push({role:'assistant', content:finalText});
+      scrollDown();
+    }).catch(function(err){
       ty.remove();
+      if(bubble){ bubble.remove(); }
       history.pop();
-      addMsg("Sorry, I couldn't reach my brain just now. Check your connection and try again.", 'bot');
+      var d = addBotShell();
+      if(err && err.apiError && err.apiError.error && err.apiError.error.type === 'authentication_error'){
+        typeOut(d, "That key didn't work. Check it and paste it again in the orange bar up top.");
+        try { sessionStorage.removeItem('deepoKey'); } catch(e){}
+        window.__deepoKey = '';
+        refreshKeybar();
+      } else {
+        typeOut(d, "Sorry, I hit a snag reaching my brain just now. Try that once more?");
+      }
     });
   }
   document.getElementById('da-send').onclick = send;
@@ -3462,12 +3565,7 @@ What do you have to start with: a logo file, a rough idea, or nothing yet? The s
     if(p.classList.contains('open') && !greeted){
       greeted = true;
       refreshKeybar();
-      if(getKey()){
-        addMsg("Hi, I'm Deepo, the Sign Depot USA assistant. Ask me about any sign, or tell me what you're working on and I'll help you pick the right one.", 'bot');
-        history.push({role:'assistant', content:"Hi, I'm Deepo, the Sign Depot USA assistant. Ask me about any sign, or tell me what you're working on and I'll help you pick the right one."});
-      } else {
-        addMsg("Hi, I'm Deepo. I'm in test mode right now, so I need the shop's API key to wake up. It's in the orange bar up top, paste it there and tap Start.", 'bot');
-      }
+      greet();
       input.focus();
     }
   };
