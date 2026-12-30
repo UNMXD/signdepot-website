@@ -2061,6 +2061,8 @@ if (chatForm) chatForm.addEventListener('submit', function(e){
   function cleanReply(text){
     if(text.indexOf('[[QUOTE]]') !== -1){ revealQuote(); }
     sendLead(text);
+    text = text.replace(/\*\*([^*]+)\*\*/g, '$1').replace(/__([^_]+)__/g, '$1').replace(/`([^`]+)`/g, '$1');
+    text = text.replace(/^#{1,6}\s+/gm, '').replace(/^\*\s+/gm, '- ');
     return text.replace(/\[\[QUOTE\]\]/g, '').replace(/\[\[LEAD\]\][\s\S]*$/, '').trim();
   }
   function typeOut(el, text, done){
