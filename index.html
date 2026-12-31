@@ -2096,8 +2096,30 @@ if (chatForm) chatForm.addEventListener('submit', function(e){
     history.push({role:'user', content:t});
     var ty = showTyping();
     var started = false;
+    var startScheduled = false;
+    var dead = false;
+    var afterReveal = [];
     var bubble = null;
     var acc = '';
+    var sentAt = Date.now();
+    var MIN_TYPING = 2000;
+    function startReveal(){
+      if(started || dead) return;
+      started = true;
+      ty.remove();
+      bubble = addBotShell();
+      bubble.innerHTML = linkify(cleanReply(acc));
+      scrollDown();
+      var cbs = afterReveal; afterReveal = [];
+      cbs.forEach(function(f){ f(); });
+    }
+    function scheduleStart(){
+      if(started || startScheduled || dead) return;
+      startScheduled = true;
+      var wait = MIN_TYPING - (Date.now() - sentAt);
+      if(wait < 0) wait = 0;
+      setTimeout(startReveal, wait);
+    }
     fetch(API_BASE, {
       method:'POST',
       headers:{ 'content-type':'text/plain' },
@@ -2121,13 +2143,11 @@ if (chatForm) chatForm.addEventListener('submit', function(e){
               var ev = JSON.parse(line.slice(6));
               if(ev.type === 'content_block_delta' && ev.delta && ev.delta.type === 'text_delta'){
                 acc += ev.delta.text;
-                if(!started){
-                  started = true;
-                  ty.remove();
-                  bubble = addBotShell();
+                scheduleStart();
+                if(started){
+                  bubble.innerHTML = linkify(cleanReply(acc));
+                  scrollDown();
                 }
-                bubble.innerHTML = linkify(cleanReply(acc));
-                scrollDown();
               }
             } catch(e){}
           });
@@ -2136,18 +2156,25 @@ if (chatForm) chatForm.addEventListener('submit', function(e){
       }
       return pump();
     }).then(function(){
-      if(!started){
+      if(!acc){
+        dead = true;
         ty.remove();
+        if(bubble){ bubble.remove(); bubble = null; }
         bubble = addBotShell();
         bubble.innerHTML = linkify("Sorry, I didn't catch that. Can you say it another way?");
         history.pop();
         return;
       }
-      var finalText = cleanReply(acc);
-      bubble.innerHTML = linkify(finalText);
-      history.push({role:'assistant', content:finalText});
-      scrollDown();
+      var finalize = function(){
+        var finalText = cleanReply(acc);
+        bubble.innerHTML = linkify(finalText);
+        history.push({role:'assistant', content:finalText});
+        scrollDown();
+      };
+      if(started){ finalize(); }
+      else { scheduleStart(); afterReveal.push(finalize); }
     }).catch(function(err){
+      dead = true;
       ty.remove();
       if(bubble){ bubble.remove(); }
       history.pop();
@@ -2172,6 +2199,7 @@ if (chatForm) chatForm.addEventListener('submit', function(e){
 })();
 </script>
 <!-- /Deepo AI Chat -->
+
 
 </body>
 </html>
